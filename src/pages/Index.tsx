@@ -8,11 +8,25 @@ import { Building2 } from "lucide-react";
 const Index = () => {
   const [description, setDescription] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [lastFormData, setLastFormData] = useState<PropertyData | null>(null);
+  const [formData, setFormData] = useState<PropertyData>({
+    address: "",
+    propertyType: "",
+    bedrooms: "",
+    bathrooms: "",
+    sqft: "",
+    yearBuilt: "",
+    price: "",
+    features: "",
+    neighborhood: "",
+    tone: "professional",
+    mlsSystem: "not-sure",
+  });
+  const [hasGenerated, setHasGenerated] = useState(false);
 
   const handleGenerate = async (data: PropertyData) => {
     setIsLoading(true);
-    setLastFormData(data);
+    setFormData(data);
+    setHasGenerated(true);
     try {
       const result = await generateListingLocally(data);
       setDescription(result);
@@ -24,7 +38,10 @@ const Index = () => {
   };
 
   const handleRegenerate = () => {
-    if (lastFormData) handleGenerate(lastFormData);
+    // Build cleaned data from current form state (same logic as PropertyForm submit)
+    const cleaned = { ...formData, price: formData.price.replace(/[^0-9]/g, "") };
+    if (cleaned.price) cleaned.price = `$${Number(cleaned.price).toLocaleString("en-US")}`;
+    handleGenerate(cleaned);
   };
 
   return (
