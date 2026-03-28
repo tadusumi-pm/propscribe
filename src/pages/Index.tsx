@@ -8,11 +8,25 @@ import { Building2 } from "lucide-react";
 const Index = () => {
   const [description, setDescription] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [lastFormData, setLastFormData] = useState<PropertyData | null>(null);
+  const [formData, setFormData] = useState<PropertyData>({
+    address: "",
+    propertyType: "",
+    bedrooms: "",
+    bathrooms: "",
+    sqft: "",
+    yearBuilt: "",
+    price: "",
+    features: "",
+    neighborhood: "",
+    tone: "professional",
+    mlsSystem: "not-sure",
+  });
+  const [hasGenerated, setHasGenerated] = useState(false);
 
   const handleGenerate = async (data: PropertyData) => {
     setIsLoading(true);
-    setLastFormData(data);
+    setFormData(data);
+    setHasGenerated(true);
     try {
       const result = await generateListingLocally(data);
       setDescription(result);
@@ -24,7 +38,10 @@ const Index = () => {
   };
 
   const handleRegenerate = () => {
-    if (lastFormData) handleGenerate(lastFormData);
+    // Build cleaned data from current form state (same logic as PropertyForm submit)
+    const cleaned = { ...formData, price: formData.price.replace(/[^0-9]/g, "") };
+    if (cleaned.price) cleaned.price = `$${Number(cleaned.price).toLocaleString("en-US")}`;
+    handleGenerate(cleaned);
   };
 
   return (
@@ -40,7 +57,7 @@ const Index = () => {
             <h2 className="font-display text-2xl font-semibold text-foreground">Property Details</h2>
           </div>
           <div className="rounded-xl border border-border bg-card p-6 md:p-8 shadow-soft">
-            <PropertyForm onGenerate={handleGenerate} isLoading={isLoading} />
+            <PropertyForm onGenerate={handleGenerate} isLoading={isLoading} formData={formData} onFormChange={setFormData} />
           </div>
         </section>
 
@@ -49,7 +66,7 @@ const Index = () => {
             description={description}
             onRegenerate={handleRegenerate}
             isLoading={isLoading}
-            mlsSystem={lastFormData?.mlsSystem}
+            mlsSystem={hasGenerated ? formData.mlsSystem : undefined}
           />
         </section>
       </main>
