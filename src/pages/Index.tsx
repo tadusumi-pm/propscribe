@@ -56,7 +56,7 @@ const Index = () => {
 
       <footer className="border-t border-border py-8 text-center">
         <p className="text-sm text-muted-foreground font-body">
-          ListingAI — Professional listing descriptions, powered by AI.
+          Listify — Professional listing descriptions, powered by AI.
         </p>
       </footer>
     </div>
