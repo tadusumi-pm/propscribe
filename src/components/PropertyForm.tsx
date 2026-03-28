@@ -17,6 +17,7 @@ export interface PropertyData {
   features: string;
   neighborhood: string;
   tone: string;
+  mlsSystem: string;
 }
 
 interface PropertyFormProps {
@@ -36,6 +37,7 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
     features: "",
     neighborhood: "",
     tone: "professional",
+    mlsSystem: "not-sure",
   });
 
   const update = (key: keyof PropertyData, value: string) =>
@@ -122,6 +124,24 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
           className="bg-background border-border min-h-[100px] resize-none"
           required
         />
+      </div>
+
+      <div className="space-y-1.5">
+        <Label className="text-sm font-medium text-foreground">Your MLS System</Label>
+        <Select value={form.mlsSystem} onValueChange={(v) => update("mlsSystem", v)}>
+          <SelectTrigger className="bg-background border-border">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="california">California (1,500 chars)</SelectItem>
+            <SelectItem value="mid-atlantic">Mid-Atlantic (1,000 chars)</SelectItem>
+            <SelectItem value="south-florida">South Florida (800 chars)</SelectItem>
+            <SelectItem value="hampton-roads">Hampton Roads VA (1,000 chars)</SelectItem>
+            <SelectItem value="harrisonburg">Harrisonburg VA (750 chars)</SelectItem>
+            <SelectItem value="trreb">TRREB (463 chars)</SelectItem>
+            <SelectItem value="not-sure">Not Sure (1,000 chars)</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="grid grid-cols-2 gap-4">

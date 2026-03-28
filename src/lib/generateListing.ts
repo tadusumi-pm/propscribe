@@ -1,5 +1,15 @@
 import type { PropertyData } from "@/components/PropertyForm";
 
+const MLS_CHAR_LIMITS: Record<string, number> = {
+  california: 1500,
+  "mid-atlantic": 1000,
+  "south-florida": 800,
+  "hampton-roads": 1000,
+  harrisonburg: 750,
+  trreb: 463,
+  "not-sure": 1000,
+};
+
 const TONES: Record<string, string> = {
   professional: "Write in a polished, professional MLS style.",
   luxury: "Write in a luxurious, aspirational tone that evokes exclusivity and sophistication.",
@@ -36,9 +46,17 @@ export async function generateListingLocally(data: PropertyData): Promise<string
                data.propertyType === "townhome" ? "townhome" :
                data.propertyType === "multi-family" ? "multi-family residence" : "home";
 
-  return `Welcome to ${data.address || "this exceptional property"} — a meticulously maintained ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} spanning ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}. ${data.features ? `This residence showcases ${data.features.toLowerCase()}, creating an atmosphere of refined comfort that sets it apart from the competition.` : "Every detail has been thoughtfully considered to create a seamless blend of form and function."}
+  const charLimit = MLS_CHAR_LIMITS[data.mlsSystem] || 1000;
+
+  let result = `Welcome to ${data.address || "this exceptional property"} — a meticulously maintained ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} spanning ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}. ${data.features ? `This residence showcases ${data.features.toLowerCase()}, creating an atmosphere of refined comfort that sets it apart from the competition.` : "Every detail has been thoughtfully considered to create a seamless blend of form and function."}
 
 ${data.neighborhood ? `Ideally situated ${data.neighborhood.toLowerCase()}, residents enjoy effortless access to everyday conveniences while retreating to a peaceful, established setting.` : "The location offers the perfect balance of convenience and tranquility."} The open-concept layout maximizes natural light throughout, while premium finishes underscore the quality craftsmanship found in every room.
 
 ${data.price ? `Offered at ${data.price}, this` : "This"} property represents an extraordinary opportunity for discerning buyers seeking a home that delivers on both lifestyle and value. Schedule your private showing today.`;
+
+  if (result.length > charLimit) {
+    result = result.slice(0, charLimit - 3) + "...";
+  }
+
+  return result;
 }
