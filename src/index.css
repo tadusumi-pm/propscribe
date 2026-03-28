@@ -6,52 +6,52 @@
 
 @layer base {
   :root {
-    --background: 40 33% 97%;
-    --foreground: 220 20% 14%;
+    --background: 40 37% 96%;
+    --foreground: 144 33% 26%;
 
-    --card: 40 30% 95%;
-    --card-foreground: 220 20% 14%;
+    --card: 144 26% 93%;
+    --card-foreground: 144 33% 26%;
 
-    --popover: 40 33% 97%;
-    --popover-foreground: 220 20% 14%;
+    --popover: 40 37% 96%;
+    --popover-foreground: 144 33% 26%;
 
-    --primary: 220 18% 20%;
-    --primary-foreground: 40 33% 97%;
+    --primary: 144 26% 39%;
+    --primary-foreground: 40 37% 96%;
 
-    --secondary: 40 25% 92%;
-    --secondary-foreground: 220 18% 20%;
+    --secondary: 144 26% 93%;
+    --secondary-foreground: 144 33% 26%;
 
-    --muted: 40 20% 93%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 140 16% 90%;
+    --muted-foreground: 144 15% 40%;
 
-    --accent: 38 80% 55%;
-    --accent-foreground: 220 18% 12%;
+    --accent: 37 56% 51%;
+    --accent-foreground: 144 33% 18%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 18% 87%;
-    --input: 40 18% 87%;
-    --ring: 38 80% 55%;
+    --border: 140 18% 85%;
+    --input: 140 18% 85%;
+    --ring: 37 56% 51%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 144 26% 93%;
+    --sidebar-foreground: 144 33% 26%;
+    --sidebar-primary: 144 26% 39%;
+    --sidebar-primary-foreground: 40 37% 96%;
+    --sidebar-accent: 140 20% 88%;
+    --sidebar-accent-foreground: 144 33% 26%;
+    --sidebar-border: 140 18% 85%;
+    --sidebar-ring: 37 56% 51%;
 
     --font-display: 'Playfair Display', Georgia, serif;
     --font-body: 'DM Sans', system-ui, sans-serif;
 
-    --gradient-gold: linear-gradient(135deg, hsl(38 80% 55%), hsl(32 85% 48%));
-    --gradient-warm: linear-gradient(180deg, hsl(40 33% 97%), hsl(40 25% 92%));
-    --shadow-soft: 0 4px 24px -4px hsl(220 18% 20% / 0.08);
-    --shadow-elevated: 0 12px 40px -8px hsl(220 18% 20% / 0.12);
+    --gradient-gold: linear-gradient(135deg, hsl(37 56% 51%), hsl(32 60% 45%));
+    --gradient-warm: linear-gradient(180deg, hsl(40 37% 96%), hsl(144 26% 93%));
+    --shadow-soft: 0 4px 24px -4px hsl(144 33% 26% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(144 33% 26% / 0.12);
   }
 
   .dark {
