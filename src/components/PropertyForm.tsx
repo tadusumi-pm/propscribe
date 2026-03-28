@@ -17,6 +17,7 @@ export interface PropertyData {
   features: string;
   neighborhood: string;
   tone: string;
+  mlsSystem: string;
 }
 
 interface PropertyFormProps {
