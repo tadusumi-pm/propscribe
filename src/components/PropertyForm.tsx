@@ -23,25 +23,13 @@ export interface PropertyData {
 interface PropertyFormProps {
   onGenerate: (data: PropertyData) => void;
   isLoading: boolean;
+  formData: PropertyData;
+  onFormChange: (data: PropertyData) => void;
 }
 
-const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
-  const [form, setForm] = useState<PropertyData>({
-    address: "",
-    propertyType: "",
-    bedrooms: "",
-    bathrooms: "",
-    sqft: "",
-    yearBuilt: "",
-    price: "",
-    features: "",
-    neighborhood: "",
-    tone: "professional",
-    mlsSystem: "not-sure",
-  });
-
+const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: PropertyFormProps) => {
   const update = (key: keyof PropertyData, value: string) =>
-    setForm((prev) => ({ ...prev, [key]: value }));
+    onFormChange({ ...form, [key]: value });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
