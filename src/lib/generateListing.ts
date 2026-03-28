@@ -38,7 +38,6 @@ Write 2-3 paragraphs. Do NOT include a headline or title — just the descriptio
 
 // Client-side mock generation for demo purposes
 export async function generateListingLocally(data: PropertyData): Promise<string> {
-  // Simulate AI delay
   await new Promise((r) => setTimeout(r, 1800));
 
   const type = data.propertyType === "luxury" ? "luxury estate" : 
@@ -47,16 +46,25 @@ export async function generateListingLocally(data: PropertyData): Promise<string
                data.propertyType === "multi-family" ? "multi-family residence" : "home";
 
   const charLimit = MLS_CHAR_LIMITS[data.mlsSystem] || 1000;
+  const addr = data.address || "this exceptional property";
+  const featuresText = data.features ? data.features.toLowerCase() : "";
 
-  let result = `Welcome to ${data.address || "this exceptional property"} — a meticulously maintained ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} spanning ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}. ${data.features ? `This residence showcases ${data.features.toLowerCase()}, creating an atmosphere of refined comfort that sets it apart from the competition.` : "Every detail has been thoughtfully considered to create a seamless blend of form and function."}
+  // Short format (under 500 chars) — tight, punchy, single paragraph
+  if (charLimit < 500) {
+    return `${data.bedrooms}BR/${data.bathrooms}BA ${type} at ${addr}. ${data.sqft} sq ft${data.yearBuilt ? `, built ${data.yearBuilt}` : ""}.${featuresText ? ` Features ${featuresText}.` : ""}${data.neighborhood ? ` Located ${data.neighborhood.toLowerCase()}.` : ""}${data.price ? ` ${data.price}.` : ""} Schedule your showing today.`;
+  }
+
+  // Medium format (500–900 chars) — two concise paragraphs
+  if (charLimit <= 900) {
+    return `Welcome to ${addr} — a well-appointed ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} offering ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}.${featuresText ? ` This residence features ${featuresText}.` : ""}
+
+${data.neighborhood ? `Situated ${data.neighborhood.toLowerCase()}, this` : "This"} property combines thoughtful design with everyday convenience.${data.price ? ` Offered at ${data.price}.` : ""} Contact us to schedule a private tour.`;
+  }
+
+  // Full format (900+ chars) — three rich paragraphs
+  return `Welcome to ${addr} — a meticulously maintained ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} spanning ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}. ${featuresText ? `This residence showcases ${featuresText}, creating an atmosphere of refined comfort that sets it apart from the competition.` : "Every detail has been thoughtfully considered to create a seamless blend of form and function."}
 
 ${data.neighborhood ? `Ideally situated ${data.neighborhood.toLowerCase()}, residents enjoy effortless access to everyday conveniences while retreating to a peaceful, established setting.` : "The location offers the perfect balance of convenience and tranquility."} The open-concept layout maximizes natural light throughout, while premium finishes underscore the quality craftsmanship found in every room.
 
 ${data.price ? `Offered at ${data.price}, this` : "This"} property represents an extraordinary opportunity for discerning buyers seeking a home that delivers on both lifestyle and value. Schedule your private showing today.`;
-
-  if (result.length > charLimit) {
-    result = result.slice(0, charLimit - 3) + "...";
-  }
-
-  return result;
 }
