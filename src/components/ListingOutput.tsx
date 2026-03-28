@@ -56,14 +56,22 @@ const ListingOutput = ({ description, onRegenerate, isLoading, mlsSystem = "not-
         const count = description.length;
         const pct = count / mls.limit;
         const colorClass = pct > 1 ? "text-destructive" : pct > 0.9 ? "text-amber-500" : "text-muted-foreground";
+        const overBy = count - mls.limit;
         return (
-          <div className="flex items-center justify-between mt-3">
-            <p className="text-xs text-muted-foreground">
-              Always review AI-generated content before publishing to MLS.
-            </p>
-            <p className={`text-xs font-medium ${colorClass}`}>
-              {count.toLocaleString()} / {mls.limit.toLocaleString()} chars ({mls.label})
-            </p>
+          <div className="mt-3 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-muted-foreground">
+                Always review AI-generated content before publishing to MLS.
+              </p>
+              <p className={`text-xs font-medium ${colorClass}`}>
+                {count.toLocaleString()} / {mls.limit.toLocaleString()} chars ({mls.label})
+              </p>
+            </div>
+            {overBy > 0 && (
+              <p className="text-xs font-medium text-destructive text-right">
+                Too long for {mls.label} — consider trimming {overBy.toLocaleString()} character{overBy !== 1 ? "s" : ""}
+              </p>
+            )}
           </div>
         );
       })()}
