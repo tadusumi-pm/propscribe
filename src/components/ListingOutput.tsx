@@ -55,7 +55,7 @@ const ListingOutput = ({ description, onRegenerate, isLoading, mlsSystem = "not-
         const mls = MLS_CHAR_LIMITS[mlsSystem] || MLS_CHAR_LIMITS["not-sure"];
         const count = description.length;
         const pct = count / mls.limit;
-        const colorClass = pct > 1 ? "text-destructive" : pct > 0.9 ? "text-orange-500" : "text-muted-foreground";
+        const colorClass = pct > 1 ? "text-destructive" : pct > 0.9 ? "text-amber-500" : "text-muted-foreground";
         return (
           <div className="flex items-center justify-between mt-3">
             <p className="text-xs text-muted-foreground">
