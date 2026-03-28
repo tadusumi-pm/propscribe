@@ -49,6 +49,7 @@ const Index = () => {
             description={description}
             onRegenerate={handleRegenerate}
             isLoading={isLoading}
+            mlsSystem={lastFormData?.mlsSystem}
           />
         </section>
       </main>
