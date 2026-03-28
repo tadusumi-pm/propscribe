@@ -171,6 +171,16 @@ const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: P
           </>
         )}
       </Button>
+
+      <div className="mt-6 rounded-lg border border-border/50 bg-muted/30 p-5">
+        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Example Output</p>
+        <p className="text-sm text-muted-foreground/90 leading-relaxed font-body italic">
+          "Welcome to 742 Evergreen Terrace — a meticulously maintained 4-bedroom, 3-bathroom home spanning 2,800 square feet, built in 2018. The interior has been outfitted with elegant quartz countertops, warm hardwood flooring throughout, and a chef-caliber kitchen with professional-grade appliances, creating an atmosphere of refined comfort.
+        </p>
+        <p className="text-sm text-muted-foreground/90 leading-relaxed font-body italic mt-2">
+          Nestled in a top-rated school district and minutes from vibrant downtown dining, residents enjoy effortless access to everyday conveniences while retreating to a peaceful, established setting. Offered at $875,000, this property represents an extraordinary opportunity. Schedule your private showing today."
+        </p>
+      </div>
     </form>
   );
 };
