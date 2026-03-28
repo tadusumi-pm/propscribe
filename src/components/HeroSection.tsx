@@ -14,7 +14,7 @@ const HeroSection = () => {
           <span className="italic" style={{ color: '#C9963B' }}>Listing Descriptions</span>
         </h1>
         <p className="text-lg md:text-xl max-w-2xl mx-auto mb-8 font-body animate-fade-up" style={{ animationDelay: '0.2s', animationFillMode: 'both', color: 'hsl(144, 26%, 88%)' }}>
-          Enter your property details. Get a polished, MLS-ready description in seconds — powered by AI, crafted for closings.
+          The fastest way to write listings that sell. Enter your property details and get a polished, MLS-ready description in seconds.
         </p>
         <div className="flex items-center justify-center gap-6 text-sm animate-fade-up" style={{ animationDelay: '0.3s', animationFillMode: 'both', color: 'hsl(144, 26%, 80%)' }}>
           <div className="flex items-center gap-2">
