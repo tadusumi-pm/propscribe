@@ -1,5 +1,15 @@
 import type { PropertyData } from "@/components/PropertyForm";
 
+const MLS_CHAR_LIMITS: Record<string, number> = {
+  california: 1500,
+  "mid-atlantic": 1000,
+  "south-florida": 800,
+  "hampton-roads": 1000,
+  harrisonburg: 750,
+  trreb: 463,
+  "not-sure": 1000,
+};
+
 const TONES: Record<string, string> = {
   professional: "Write in a polished, professional MLS style.",
   luxury: "Write in a luxurious, aspirational tone that evokes exclusivity and sophistication.",
