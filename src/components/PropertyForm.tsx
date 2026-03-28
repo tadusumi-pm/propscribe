@@ -43,7 +43,9 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onGenerate(form);
+    const cleaned = { ...form, price: form.price.replace(/[^0-9]/g, "") };
+    if (cleaned.price) cleaned.price = `$${Number(cleaned.price).toLocaleString("en-US")}`;
+    onGenerate(cleaned);
   };
 
   return (
@@ -82,7 +84,11 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
           <Input
             placeholder="$750,000"
             value={form.price}
-            onChange={(e) => update("price", e.target.value)}
+            onChange={(e) => {
+              const raw = e.target.value.replace(/[^0-9]/g, "");
+              const formatted = raw ? `$${Number(raw).toLocaleString("en-US")}` : "";
+              update("price", formatted);
+            }}
             className="bg-background border-border"
           />
         </div>
