@@ -66,7 +66,7 @@ const Index = () => {
             description={description}
             onRegenerate={handleRegenerate}
             isLoading={isLoading}
-            mlsSystem={lastFormData?.mlsSystem}
+            mlsSystem={hasGenerated ? formData.mlsSystem : undefined}
           />
         </section>
       </main>
