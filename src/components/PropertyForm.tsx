@@ -43,7 +43,9 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onGenerate(form);
+    const cleaned = { ...form, price: form.price.replace(/[^0-9]/g, "") };
+    if (cleaned.price) cleaned.price = `$${Number(cleaned.price).toLocaleString("en-US")}`;
+    onGenerate(cleaned);
   };
 
   return (
