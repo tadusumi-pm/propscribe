@@ -37,6 +37,7 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
     features: "",
     neighborhood: "",
     tone: "professional",
+    mlsSystem: "not-sure",
   });
 
   const update = (key: keyof PropertyData, value: string) =>
