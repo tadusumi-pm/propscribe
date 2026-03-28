@@ -51,11 +51,20 @@ const ListingOutput = ({ description, onRegenerate, isLoading, mlsSystem = "not-
           {description}
         </p>
       </div>
-      <p className="text-xs text-muted-foreground mt-3 text-center">
-        Always review AI-generated content before publishing to MLS.
-      </p>
+      {(() => {
+        const mls = MLS_CHAR_LIMITS[mlsSystem] || MLS_CHAR_LIMITS["not-sure"];
+        const count = description.length;
+        const pct = count / mls.limit;
+        const colorClass = pct > 1 ? "text-destructive" : pct > 0.9 ? "text-orange-500" : "text-muted-foreground";
+        return (
+          <div className="flex items-center justify-between mt-3">
+            <p className="text-xs text-muted-foreground">
+              Always review AI-generated content before publishing to MLS.
+            </p>
+            <p className={`text-xs font-medium ${colorClass}`}>
+              {count.toLocaleString()} / {mls.limit.toLocaleString()} chars ({mls.label})
+            </p>
+          </div>
+        );
+      })()}
     </div>
-  );
-};
-
-export default ListingOutput;
