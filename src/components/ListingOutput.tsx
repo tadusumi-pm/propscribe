@@ -68,3 +68,7 @@ const ListingOutput = ({ description, onRegenerate, isLoading, mlsSystem = "not-
         );
       })()}
     </div>
+  );
+};
+
+export default ListingOutput;
