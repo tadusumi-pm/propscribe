@@ -68,8 +68,9 @@ const PropertyForm = ({ onGenerate, isLoading }: PropertyFormProps) => {
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
             <SelectContent>
+              <SelectItem value="condo">Condo</SelectItem>
+              <SelectItem value="townhome">Townhome</SelectItem>
               <SelectItem value="single-family">Single Family</SelectItem>
-              <SelectItem value="condo">Condo / Townhome</SelectItem>
               <SelectItem value="multi-family">Multi-Family</SelectItem>
               <SelectItem value="luxury">Luxury Estate</SelectItem>
               <SelectItem value="land">Vacant Land</SelectItem>

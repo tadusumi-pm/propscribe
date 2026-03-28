@@ -33,6 +33,7 @@ export async function generateListingLocally(data: PropertyData): Promise<string
 
   const type = data.propertyType === "luxury" ? "luxury estate" : 
                data.propertyType === "condo" ? "condominium" : 
+               data.propertyType === "townhome" ? "townhome" :
                data.propertyType === "multi-family" ? "multi-family residence" : "home";
 
   return `Welcome to ${data.address || "this exceptional property"} — a meticulously maintained ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} spanning ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}. ${data.features ? `This residence showcases ${data.features.toLowerCase()}, creating an atmosphere of refined comfort that sets it apart from the competition.` : "Every detail has been thoughtfully considered to create a seamless blend of form and function."}
