@@ -2,13 +2,24 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Copy, Check, RefreshCw } from "lucide-react";
 
+const MLS_CHAR_LIMITS: Record<string, { label: string; limit: number }> = {
+  california: { label: "California", limit: 1500 },
+  "mid-atlantic": { label: "Mid-Atlantic", limit: 1000 },
+  "south-florida": { label: "South Florida", limit: 800 },
+  "hampton-roads": { label: "Hampton Roads VA", limit: 1000 },
+  harrisonburg: { label: "Harrisonburg VA", limit: 750 },
+  trreb: { label: "TRREB", limit: 463 },
+  "not-sure": { label: "Not Sure", limit: 1000 },
+};
+
 interface ListingOutputProps {
   description: string;
   onRegenerate: () => void;
   isLoading: boolean;
+  mlsSystem?: string;
 }
 
-const ListingOutput = ({ description, onRegenerate, isLoading }: ListingOutputProps) => {
+const ListingOutput = ({ description, onRegenerate, isLoading, mlsSystem = "not-sure" }: ListingOutputProps) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
