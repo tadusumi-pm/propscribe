@@ -1,0 +1,43 @@
+import type { PropertyData } from "@/components/PropertyForm";
+
+const TONES: Record<string, string> = {
+  professional: "Write in a polished, professional MLS style.",
+  luxury: "Write in a luxurious, aspirational tone that evokes exclusivity and sophistication.",
+  warm: "Write in a warm, inviting tone that helps buyers picture themselves living there.",
+  concise: "Write in a short, punchy style. Be direct and highlight only the strongest selling points.",
+};
+
+export function buildPrompt(data: PropertyData): string {
+  const toneInstruction = TONES[data.tone] || TONES.professional;
+
+  return `You are an expert real estate copywriter. Generate a compelling MLS listing description for the following property. ${toneInstruction}
+
+Property Details:
+- Address: ${data.address || "Not specified"}
+- Type: ${data.propertyType || "Residential"}
+- Bedrooms: ${data.bedrooms}
+- Bathrooms: ${data.bathrooms}
+- Square Feet: ${data.sqft}
+- Year Built: ${data.yearBuilt || "Not specified"}
+- Price: ${data.price || "Not specified"}
+- Key Features: ${data.features}
+- Neighborhood: ${data.neighborhood || "Not specified"}
+
+Write 2-3 paragraphs. Do NOT include a headline or title — just the description body. Make it vivid, specific, and compelling. Avoid clichés like "dream home" or "must see." Focus on what makes this property unique.`;
+}
+
+// Client-side mock generation for demo purposes
+export async function generateListingLocally(data: PropertyData): Promise<string> {
+  // Simulate AI delay
+  await new Promise((r) => setTimeout(r, 1800));
+
+  const type = data.propertyType === "luxury" ? "luxury estate" : 
+               data.propertyType === "condo" ? "condominium" : 
+               data.propertyType === "multi-family" ? "multi-family residence" : "home";
+
+  return `Welcome to ${data.address || "this exceptional property"} — a meticulously maintained ${data.bedrooms}-bedroom, ${data.bathrooms}-bathroom ${type} spanning ${data.sqft} square feet${data.yearBuilt ? `, built in ${data.yearBuilt}` : ""}. ${data.features ? `This residence showcases ${data.features.toLowerCase()}, creating an atmosphere of refined comfort that sets it apart from the competition.` : "Every detail has been thoughtfully considered to create a seamless blend of form and function."}
+
+${data.neighborhood ? `Ideally situated ${data.neighborhood.toLowerCase()}, residents enjoy effortless access to everyday conveniences while retreating to a peaceful, established setting.` : "The location offers the perfect balance of convenience and tranquility."} The open-concept layout maximizes natural light throughout, while premium finishes underscore the quality craftsmanship found in every room.
+
+${data.price ? `Offered at ${data.price}, this` : "This"} property represents an extraordinary opportunity for discerning buyers seeking a home that delivers on both lifestyle and value. Schedule your private showing today.`;
+}
