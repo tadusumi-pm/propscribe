@@ -57,7 +57,7 @@ const Index = () => {
             <h2 className="font-display text-2xl font-semibold text-foreground">Property Details</h2>
           </div>
           <div className="rounded-xl border border-border bg-card p-6 md:p-8 shadow-soft">
-            <PropertyForm onGenerate={handleGenerate} isLoading={isLoading} />
+            <PropertyForm onGenerate={handleGenerate} isLoading={isLoading} formData={formData} onFormChange={setFormData} />
           </div>
         </section>
 
