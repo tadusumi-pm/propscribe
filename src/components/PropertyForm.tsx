@@ -56,7 +56,7 @@ const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: P
         <div className="space-y-1.5">
           <Label className="text-sm font-medium text-foreground">Property Type</Label>
           <Select value={form.propertyType} onValueChange={(v) => update("propertyType", v)} required>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger aria-label="Property Type" className="bg-background border-border">
               <SelectValue placeholder="Select type" />
             </SelectTrigger>
             <SelectContent>
@@ -86,16 +86,16 @@ const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: P
 
       <div className="grid grid-cols-4 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-sm font-medium text-foreground">Beds</Label>
-          <Input placeholder="4" value={form.bedrooms} onChange={(e) => update("bedrooms", e.target.value)} className="bg-background border-border" required />
+          <Label htmlFor="beds" className="text-sm font-medium text-foreground">Beds</Label>
+          <Input id="beds" placeholder="4" value={form.bedrooms} onChange={(e) => update("bedrooms", e.target.value)} className="bg-background border-border" required />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-sm font-medium text-foreground">Baths</Label>
-          <Input placeholder="3" value={form.bathrooms} onChange={(e) => update("bathrooms", e.target.value)} className="bg-background border-border" required />
+          <Label htmlFor="baths" className="text-sm font-medium text-foreground">Baths</Label>
+          <Input id="baths" placeholder="3" value={form.bathrooms} onChange={(e) => update("bathrooms", e.target.value)} className="bg-background border-border" required />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-sm font-medium text-foreground">Sq Ft</Label>
-          <Input placeholder="2,800" value={form.sqft} onChange={(e) => update("sqft", e.target.value)} className="bg-background border-border" required />
+          <Label htmlFor="sqft" className="text-sm font-medium text-foreground">Sq Ft</Label>
+          <Input id="sqft" placeholder="2,800" value={form.sqft} onChange={(e) => update("sqft", e.target.value)} className="bg-background border-border" required />
         </div>
         <div className="space-y-1.5">
           <Label className="text-sm font-medium text-foreground">Year Built</Label>
@@ -104,8 +104,9 @@ const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: P
       </div>
 
       <div className="space-y-1.5">
-        <Label className="text-sm font-medium text-foreground">Key Features & Upgrades</Label>
+        <Label htmlFor="features" className="text-sm font-medium text-foreground">Key Features & Upgrades</Label>
         <Textarea
+          id="features"
           placeholder="Quartz countertops, chef's kitchen, hardwood floors, smart home system, heated pool, 3-car garage..."
           value={form.features}
           onChange={(e) => update("features", e.target.value)}
@@ -134,8 +135,9 @@ const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: P
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <Label className="text-sm font-medium text-foreground">Neighborhood / Location Highlights</Label>
+          <Label htmlFor="neighborhood" className="text-sm font-medium text-foreground">Neighborhood / Location Highlights</Label>
           <Input
+            id="neighborhood"
             placeholder="Near top-rated schools, parks, downtown..."
             value={form.neighborhood}
             onChange={(e) => update("neighborhood", e.target.value)}
@@ -145,7 +147,7 @@ const PropertyForm = ({ onGenerate, isLoading, formData: form, onFormChange }: P
         <div className="space-y-1.5">
           <Label className="text-sm font-medium text-foreground">Writing Tone</Label>
           <Select value={form.tone} onValueChange={(v) => update("tone", v)}>
-            <SelectTrigger className="bg-background border-border">
+            <SelectTrigger aria-label="Writing Tone" className="bg-background border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

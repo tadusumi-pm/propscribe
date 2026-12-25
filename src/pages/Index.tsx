@@ -3,10 +3,14 @@ import HeroSection from "@/components/HeroSection";
 import PropertyForm, { type PropertyData } from "@/components/PropertyForm";
 import ListingOutput from "@/components/ListingOutput";
 import { generateListingLocally } from "@/lib/generateListing";
+import { findFlaggedWords, removeContactDetails } from "@/lib/listingSafety";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { Building2 } from "lucide-react";
 
 const Index = () => {
-  const [description, setDescription] = useState("");
+  const [versions, setVersions] = useState<{ description: string; mlsSystem: string; removed: string[] }[]>([]);
+  const [pendingData, setPendingData] = useState<PropertyData | null>(null);
+  const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState<PropertyData>({
     address: "",
@@ -21,21 +25,34 @@ const Index = () => {
     tone: "professional",
     mlsSystem: "not-sure",
   });
-  const [hasGenerated, setHasGenerated] = useState(false);
-
-  const handleGenerate = async (data: PropertyData) => {
+  const generate = async (data: PropertyData) => {
     setIsLoading(true);
-    setFormData(data);
-    setHasGenerated(true);
+    setError("");
     try {
-      const result = await generateListingLocally(data);
-      setDescription(result);
+      const removed = new Set<string>();
+      const safeData = { ...data };
+      for (const key of Object.keys(safeData) as (keyof PropertyData)[]) {
+        const safe = removeContactDetails(safeData[key]);
+        safeData[key] = safe.text;
+        safe.removed.forEach((category) => removed.add(category));
+      }
+      const result = removeContactDetails(await generateListingLocally(safeData));
+      result.removed.forEach((category) => removed.add(category));
+      setVersions((previous) => [...previous, { description: result.text, mlsSystem: data.mlsSystem, removed: [...removed] }]);
     } catch {
-      setDescription("Something went wrong. Please try again.");
+      setError("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
   };
+
+  const handleGenerate = (data: PropertyData) => {
+    if (isLoading) return;
+    const flagged = findFlaggedWords(data.features, data.neighborhood);
+    if (flagged.fairHousing.length || flagged.sensitive.length) setPendingData({ ...data });
+    else void generate(data);
+  };
+  const flagged = pendingData ? findFlaggedWords(pendingData.features, pendingData.neighborhood) : null;
 
   const handleRegenerate = () => {
     // Build cleaned data from current form state (same logic as PropertyForm submit)
@@ -61,16 +78,35 @@ const Index = () => {
           </div>
         </section>
 
-        <section>
-          <ListingOutput
-            description={description}
+        <section className="space-y-10" aria-label="Generated listing versions">
+          {error && <p role="alert" className="text-destructive">{error}</p>}
+          {versions.length > 0 && <p className="text-sm text-muted-foreground">Versions stay on this page only. Refreshing or closing the tab clears them.</p>}
+          {versions.map((version, index) => <ListingOutput
+            key={index}
+            version={index + 1}
+            description={version.description}
             onRegenerate={handleRegenerate}
             isLoading={isLoading}
-            mlsSystem={hasGenerated ? formData.mlsSystem : undefined}
-          />
+            mlsSystem={version.mlsSystem}
+            removed={version.removed}
+          />)}
         </section>
       </main>
 
+      <AlertDialog open={!!pendingData} onOpenChange={(open) => { if (!open) setPendingData(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Review flagged wording</AlertDialogTitle>
+            <AlertDialogDescription>These words in your features or location notes may raise fair housing concerns or disclose sensitive details. Edit your notes or continue anyway. This check is not a guarantee of MLS compliance.</AlertDialogDescription>
+          </AlertDialogHeader>
+          {flagged?.fairHousing.length > 0 && <p className="text-sm"><strong>Fair housing terms:</strong> {flagged.fairHousing.join(", ")}</p>}
+          {flagged?.sensitive.length > 0 && <p className="text-sm"><strong>Sensitive details:</strong> {flagged.sensitive.join(", ")}</p>}
+          <AlertDialogFooter>
+            <AlertDialogCancel>Go back and edit</AlertDialogCancel>
+            <AlertDialogAction onClick={() => { if (pendingData) void generate(pendingData); }}>Continue anyway</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <footer className="border-t border-border py-8 text-center">
         <p className="text-sm text-muted-foreground font-body">
           PropScribe — The fastest way to write listings that sell.
