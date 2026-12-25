@@ -68,7 +68,7 @@ const ListingOutput = ({ description, onRegenerate, isLoading, mlsSystem = "not-
       <div className="mt-3 space-y-1.5">
         <div className="flex items-center justify-between">
           <p className="text-xs text-muted-foreground">
-            Always review AI-generated content before publishing to MLS.
+            Always review descriptions before publishing to MLS.
           </p>
           <p className={`text-xs font-medium ${colorClass}`}>
             {count.toLocaleString()} / {mls.limit.toLocaleString()} chars ({mls.label})
