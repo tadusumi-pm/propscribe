@@ -7,7 +7,7 @@ const HeroSection = () => {
       <div className="relative max-w-5xl mx-auto px-6 py-16 md:py-24 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white/90 mb-8 text-sm font-medium animate-fade-up">
           <Sparkles className="w-4 h-4" />
-          AI-Powered Listing Descriptions
+          MLS-Ready Listing Descriptions
         </div>
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[1.1] mb-6 animate-fade-up" style={{ animationDelay: '0.1s', animationFillMode: 'both', color: '#ffffff' }}>
           Craft Stunning<br />

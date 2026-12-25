@@ -36,7 +36,7 @@ Property Details:
 Write 2-3 paragraphs. Do NOT include a headline or title — just the description body. Make it vivid, specific, and compelling. Avoid clichés like "dream home" or "must see." Focus on what makes this property unique.`;
 }
 
-// --- Tone-aware rewriting helpers (client-side, no AI) ---
+// --- Tone-aware rewriting helpers (client-side templates) ---
 
 const FEATURE_REWRITES: Record<string, Record<string, string>> = {
   professional: {
